@@ -1,50 +1,49 @@
-import fs from 'node:fs/promises';
+import fs from "node:fs";
+const filepath = "userdata.txt";
 
-const filepath = 'userData.txt';
-const content = 'This is the initial content of the file.';
-
-async function createFile(contentToWrite) {
-  try {
-    await fs.writeFile(filepath, contentToWrite, 'utf8');
-    console.log('File created successfully');
-  } catch (err) {
-    console.error('Error creating file:', err);
-  }
+async function createfile(content) {
+    try {
+        await fs.promises.writeFile(filepath, content);
+        console.log("File created");
+    } catch (error) {
+        console.log("Error creating file:", error.message);
+    }
 }
 
-async function readFile() {
-  try {
-    const data = await fs.readFile(filepath, 'utf8');
-    console.log('File contents:', data);
-  } catch (err) {
-    console.error('Error reading file:', err);
-  }
+async function readfile() {
+    try {
+        const data = await fs.promises.readFile(filepath, "utf8");
+        console.log(data);
+    } catch (error) {
+        console.log("Error reading file:", error.message);
+    }
 }
 
-async function appendFile(contentToAppend) {
-  try {
-    await fs.appendFile(filepath, contentToAppend, 'utf8');
-    console.log('Content appended successfully');
-  } catch (err) {
-    console.error('Error appending to file:', err);
-  }
+async function updateFile(filepath, newContent) {
+    try {
+        const data = await fs.promises.readFile(filepath, "utf8");
+        console.log("Original content:", data);
+        const updatedData = data + "\t" + newContent;
+        await fs.promises.writeFile(filepath, updatedData, "utf8");
+        console.log("File successfully updated!");
+    } catch (error) {
+        console.error("Error processing file:", error.message);
+    }
 }
 
 async function deleteFile() {
-  try {
-    await fs.unlink(filepath);
-    console.log('File deleted successfully');
-  } catch (err) {
-    console.error('Error deleting file:', err);
-  }
+    try {
+        await fs.promises.unlink(filepath);
+        console.log("File deleted");
+    } catch (error) {
+        console.log("Error deleting file:", error.message);
+    }
 }
-
-async function main() {
-  await createFile(content);
-  await readFile();
-  await appendFile('\nThis is additional content.');
-  await readFile();
-  await deleteFile();
+async function run() {
+    await createfile("Hello world");
+    await readfile();
+    await updateFile(filepath, "This is the new content.");
+    await readfile();
+    await deleteFile();
 }
-
-main();
+run();
